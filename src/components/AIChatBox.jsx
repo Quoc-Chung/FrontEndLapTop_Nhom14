@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CloseOutlined, SendOutlined } from '@ant-design/icons';
 import { Bot, Image as ImageIcon } from 'lucide-react';
+import Axios from 'axios';
+import { USER_LOGIN } from '../Utils/Setting/Config';
 import '../page/style/ChatBox.css';
 
 const AIChatBox = ({ showAIChat, toggleAIChat }) => {
@@ -36,32 +38,91 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
         }
     };
 
-    // Simulate AI response
-    const getAIResponse = (userMessage) => {
-        const lowerMessage = userMessage.toLowerCase();
+    // Call AI API
+    const getAIResponse = async (message, file = null) => {
+        console.log('getAIResponse called with:', { message, hasFile: !!file });
         
-        // Simple keyword-based responses
-        if (lowerMessage.includes('laptop') || lowerMessage.includes('máy tính')) {
-            return 'Chúng tôi có nhiều loại laptop: Gaming, Văn phòng, Đồ họa, và Mỏng nhẹ. Bạn muốn tìm loại nào? Bạn có thể vào trang tìm kiếm để xem chi tiết sản phẩm.';
+        try {
+            // Get username from localStorage
+            const savedUser = localStorage.getItem(USER_LOGIN);
+            const userData = savedUser ? JSON.parse(savedUser) : null;
+            const username = userData?.username || 'guest';
+            
+            console.log('Username:', username);
+
+            // Create FormData
+            const formData = new FormData();
+            
+            // Only append file if it exists (backend expects MultipartFile, not string)
+            if (file) {
+                formData.append('file', file);
+                console.log('File appended to FormData:', file.name, file.type);
+            } else {
+                console.log('No file to append');
+            }
+            // Note: When file is null, we don't append it - backend will receive null MultipartFile
+            
+            // Append message (required = false, but we always send it, even if empty)
+            formData.append('message', message || '');
+            console.log('Message appended:', message || '(empty)');
+            
+            // Append username (required = true)
+            formData.append('username', username);
+            console.log('Username appended:', username);
+
+            // Log FormData contents for debugging
+            console.log('FormData entries:');
+            for (let pair of formData.entries()) {
+                console.log(pair[0] + ': ', pair[1]);
+            }
+
+            console.log('Sending POST request to: http://144.91.73.229:8097/chat-with-image-v2');
+            
+            // Call API - Don't set Content-Type manually, let Axios set it with boundary automatically
+            const response = await Axios.post(
+                'http://144.91.73.229:8097/chat-with-image-v2',
+                formData
+            );
+            
+            console.log('API call successful!');
+
+            // Log response for debugging
+            console.log('API Response:', response.data);
+            console.log('Response type:', typeof response.data);
+
+            // Return the response string
+            // API returns a string directly according to backend: String chatWidthImage(...)
+            if (typeof response.data === 'string') {
+                return response.data;
+            }
+            // If response is an object, try to extract message or stringify it
+            if (typeof response.data === 'object' && response.data !== null) {
+                return response.data?.message || JSON.stringify(response.data);
+            }
+            // Fallback
+            return String(response.data || 'Xin lỗi, tôi không thể xử lý yêu cầu này. Vui lòng thử lại.');
+        } catch (error) {
+            console.error('Error calling AI API:', error);
+            console.error('Error response:', error.response);
+            console.error('Error status:', error.response?.status);
+            console.error('Error data:', error.response?.data);
+            console.error('Error message:', error.message);
+            console.error('Error config:', error.config);
+            
+            // Handle different error types
+            if (error.response) {
+                // Server responded with error status
+                const errorMessage = error.response.data?.message || error.response.data || `Server error: ${error.response.status}`;
+                return `Xin lỗi, đã có lỗi xảy ra khi kết nối với AI: ${errorMessage}. Vui lòng thử lại sau.`;
+            } else if (error.request) {
+                // Request was made but no response received
+                console.error('No response received:', error.request);
+                return 'Xin lỗi, không nhận được phản hồi từ server. Vui lòng kiểm tra kết nối mạng và thử lại.';
+            } else {
+                // Error setting up request
+                return `Xin lỗi, đã có lỗi xảy ra: ${error.message}. Vui lòng thử lại sau.`;
+            }
         }
-        if (lowerMessage.includes('giá') || lowerMessage.includes('price')) {
-            return 'Giá sản phẩm của chúng tôi rất cạnh tranh. Bạn có thể xem giá chi tiết trên trang sản phẩm. Ngoài ra, chúng tôi thường có các chương trình khuyến mãi và mã giảm giá.';
-        }
-        if (lowerMessage.includes('bảo hành') || lowerMessage.includes('warranty')) {
-            return 'Tất cả sản phẩm của chúng tôi đều có bảo hành chính hãng từ 12-36 tháng tùy sản phẩm. Chúng tôi cũng có chính sách đổi trả trong 30 ngày.';
-        }
-        if (lowerMessage.includes('giao hàng') || lowerMessage.includes('delivery')) {
-            return 'Chúng tôi giao hàng toàn quốc. Đơn hàng trên 1 triệu đồng được miễn phí vận chuyển. Thời gian giao hàng từ 1-3 ngày làm việc.';
-        }
-        if (lowerMessage.includes('xin chào') || lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
-            return 'Xin chào! Rất vui được hỗ trợ bạn. Bạn cần tư vấn về sản phẩm nào?';
-        }
-        if (lowerMessage.includes('cảm ơn') || lowerMessage.includes('thank')) {
-            return 'Không có gì! Nếu bạn cần hỗ trợ thêm, đừng ngần ngại hỏi tôi nhé!';
-        }
-        
-        // Default response
-        return 'Cảm ơn bạn đã liên hệ! Để được tư vấn chi tiết hơn, bạn có thể:\n1. Xem sản phẩm tại trang tìm kiếm\n2. Chat với quản trị viên (icon xanh bên trái)\n3. Liên hệ hotline: 0365419076\n\nBạn có câu hỏi gì khác không?';
     };
 
     const handleImageSelect = (e) => {
@@ -96,7 +157,12 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
     };
 
     const sendMessage = async () => {
-        if (!messageInput.trim() && !selectedImage) return;
+        console.log('sendMessage called', { messageInput, selectedImage });
+        
+        if (!messageInput.trim() && !selectedImage) {
+            console.log('Message validation failed - no message and no image');
+            return;
+        }
 
         const userMessage = {
             id: Date.now(),
@@ -107,6 +173,8 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
         };
 
         setMessages(prev => [...prev, userMessage]);
+        const messageToSend = messageInput.trim();
+        const fileToSend = selectedImage;
         setMessageInput('');
         setSelectedImage(null);
         setImagePreview(null);
@@ -115,19 +183,33 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
         }
         setIsTyping(true);
 
-        // Simulate AI thinking time
-        setTimeout(() => {
+        console.log('Calling AI API with:', { message: messageToSend, hasFile: !!fileToSend });
+        
+        try {
+            // Call AI API
+            // If no message but has image, send empty message (backend will handle it)
+            const aiResponseText = await getAIResponse(messageToSend || '', fileToSend);
+            console.log('AI Response received:', aiResponseText);
+            
             const aiResponse = {
                 id: Date.now() + 1,
                 sender: 'ai',
-                content: userMessage.image 
-                    ? 'Cảm ơn bạn đã gửi ảnh! Tôi đã nhận được ảnh của bạn. Bạn có thể mô tả thêm về ảnh này không?'
-                    : getAIResponse(userMessage.content),
+                content: aiResponseText,
                 timestamp: new Date()
             };
             setMessages(prev => [...prev, aiResponse]);
+        } catch (error) {
+            console.error('Error sending message:', error);
+            const errorResponse = {
+                id: Date.now() + 1,
+                sender: 'ai',
+                content: 'Xin lỗi, đã có lỗi xảy ra khi xử lý tin nhắn của bạn. Vui lòng thử lại sau.',
+                timestamp: new Date()
+            };
+            setMessages(prev => [...prev, errorResponse]);
+        } finally {
             setIsTyping(false);
-        }, 1000);
+        }
     };
 
     const handleKeyPress = (e) => {
@@ -345,8 +427,13 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
                             style={{ flex: 1 }}
                         />
                         <button 
-                            onClick={sendMessage} 
+                            onClick={(e) => {
+                                console.log('Send button clicked');
+                                e.preventDefault();
+                                sendMessage();
+                            }} 
                             disabled={(!messageInput.trim() && !selectedImage) || isTyping}
+                            style={{ cursor: ((!messageInput.trim() && !selectedImage) || isTyping) ? 'not-allowed' : 'pointer' }}
                         >
                             <SendOutlined />
                         </button>

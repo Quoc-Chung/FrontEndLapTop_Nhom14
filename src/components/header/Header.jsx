@@ -154,7 +154,7 @@ const Header = () => {
                 icon={<MoneyCollectOutlined size={16} />}
                 onClick={() => window.location.href = `/wallet/${userData.id}`}
             >
-               Rút tiền từ ví TechWallets
+               Rút tiền từ ví 
             </Menu.Item>
             <Menu.Item
                 key="wallet-history"
