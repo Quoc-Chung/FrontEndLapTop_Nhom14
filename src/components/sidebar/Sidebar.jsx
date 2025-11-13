@@ -99,7 +99,7 @@ const Sidebar = ({ isCollapsed }) => {
       <div className="sidebar__header" style={{ justifyContent:'space-between' }} >
         <div className="logo">
           <Laptop size={24} className="logo-icon"/>
-          {!isCollapsed && <span>Laptop Admin</span>}
+          {!isCollapsed && <span>Proshop Admin</span>}
         </div>
       </div>
 
