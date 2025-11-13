@@ -1,5 +1,7 @@
 import {AppRouter} from "./config/AppRouter";
 import {ToastContainer} from "react-toastify";
+import FloatingChatIcon from "./components/FloatingChatIcon";
+import FloatingAIChatIcon from "./components/FloatingAIChatIcon";
 
 
 function App() {
@@ -7,7 +9,9 @@ function App() {
   return (
       <>
         <AppRouter/>
-          <ToastContainer />
+        <FloatingChatIcon />
+        <FloatingAIChatIcon />
+        <ToastContainer />
       </>
   );
 }

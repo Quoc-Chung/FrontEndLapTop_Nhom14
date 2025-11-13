@@ -23,13 +23,13 @@ const Footer = () => {
                                 width={32}
                                 preview={false}
                                 height={32}
-                                alt="TechLaptop Logo"
+                                alt="Proshop Logo"
                                 className="footer-logo"
                             />
-                            <span className="company-name">TechLaptop</span>
+                            <span className="company-name">Proshop</span>
                         </div>
                         <p className="company-description">
-                            Hệ thống bán lẻ laptop và phụ kiện uy tín hàng đầu Việt Nam
+                            Hệ thống bán laptop và phụ kiện uy tín 
                         </p>
                         <div className="social-links">
                             <Button variant="outline" size="icon" className="social-button">
@@ -73,23 +73,23 @@ const Footer = () => {
 
                     {/* Contact Info */}
                     <div className="footer-section">
-                        <h3 className="section-title-footer">Liên hệ</h3>
+                        <h3 className="section-title-footer">Nhóm 14 mã nguồn mở</h3>
                         <ul className="contact-info">
                             <li className="contact-item">
                                 <MapPin className="contact-icon" />
-                                <span>123 Đường ABC, Quận XYZ, TP. Hồ Chí Minh</span>
+                                <span>Trường Đại học Giao Thông Vận Tải </span>
                             </li>
                             <li className="contact-item">
                                 <Phone className="contact-icon" />
-                                <span>1800-123-4567</span>
+                                <span>0365419076</span>
                             </li>
                             <li className="contact-item">
                                 <Mail className="contact-icon" />
-                                <span>info@techlaptop.com</span>
+                                <span>tuquocchung@gmail.com</span>
                             </li>
                             <li className="contact-item">
                                 <Clock className="contact-icon" />
-                                <span>8:00 - 21:00, Thứ 2 - Chủ nhật</span>
+                                <span>0:00 - 00:00, Ngày 14 - 11-2025</span>
                             </li>
                         </ul>
                     </div>
@@ -98,7 +98,7 @@ const Footer = () => {
                 {/* Footer Bottom */}
                 <div className="footer-bottom">
                     <div className="copyright">
-                        © {new Date().getFullYear()} TechLaptop. Tất cả quyền được bảo lưu.
+                        © {new Date().getFullYear()} Proshop . Project by Nhóm 14 mã nguồn mở.
                     </div>
                 </div>
             </div>

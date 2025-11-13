@@ -181,7 +181,7 @@ const ChatBox = ({ showChatBox, toggleChatBox }) => {
             {showChatBox && (
                 <div className="chat-box">
                     <div className="chat-header">
-                        <span>Trò chuyện với hỗ trợ viên</span>
+                        <span>💬 Chat với Quản trị viên</span>
                         {newMessageAlert && <span className="new-message-alert">🔔 Tin nhắn mới</span>}
                         <button onClick={toggleChatBox} className="close-button">
                             <CloseOutlined/>
@@ -189,7 +189,7 @@ const ChatBox = ({ showChatBox, toggleChatBox }) => {
                     </div>
 
                     <div className="chat-intro">
-                        <p>Chào bạn! Hãy gửi câu hỏi của bạn, chúng tôi sẽ hỗ trợ bạn ngay lập tức.</p>
+                        <p>Xin chào! Bạn đang chat với quản trị viên. Hãy gửi câu hỏi hoặc yêu cầu hỗ trợ, chúng tôi sẽ phản hồi sớm nhất có thể.</p>
                     </div>
                     <div
                         className="chat-content"
@@ -224,7 +224,7 @@ const ChatBox = ({ showChatBox, toggleChatBox }) => {
                                         alignSelf: msg.senderId === userId ? 'flex-end' : 'flex-start'
                                     }}
                                 >
-                                    <strong>{msg.senderId === userId ? "Bạn" : "Hỗ trợ viên"}:</strong> {msg.content}
+                                    <strong>{msg.senderId === userId ? "Bạn" : "Quản trị viên"}:</strong> {msg.content}
                                 </div>
                             </div>
                         ))}
@@ -234,9 +234,15 @@ const ChatBox = ({ showChatBox, toggleChatBox }) => {
                             type="text"
                             value={messageInput}
                             onChange={(e) => setMessageInput(e.target.value)}
-                            placeholder="Nhập tin nhắn..."
+                            onKeyPress={(e) => {
+                                if (e.key === 'Enter' && !e.shiftKey) {
+                                    e.preventDefault();
+                                    sendMessage();
+                                }
+                            }}
+                            placeholder="Nhập tin nhắn và nhấn Enter..."
                         />
-                        <button onClick={sendMessage}>Gửi</button>
+                        <button onClick={sendMessage} disabled={!messageInput.trim()}>Gửi</button>
                     </div>
                 </div>
             )}

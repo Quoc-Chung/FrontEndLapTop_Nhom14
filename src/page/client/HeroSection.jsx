@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {  Button, Carousel } from 'antd';
 import '../../components/header/Header.css';
-import banner1 from '../../assets/10284957.jpg';
+import banner1 from '../../assets/10284957.png';
 import banner2 from '../../assets/5990174.jpg';
 import banner3 from '../../assets/122.jpg';
 

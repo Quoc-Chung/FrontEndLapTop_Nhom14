@@ -15,7 +15,6 @@ import {
     History, HistoryIcon,
 } from 'lucide-react';
 import './Header.css';
-import logo from '../../assets/log.jpg';
 import LoginModal from "../../page/account/LoginModal";
 import RegisterModal from "../../page/account/RegisterModal";
 import ChangePasswordModal from "../../page/account/ChangePasswordModal";
@@ -221,12 +220,7 @@ const Header = () => {
                         </Button>
 
                         <Link to="/" className="logo-link">
-                            <img
-                                src={logo}
-                                alt="TechLaptop Logo"
-                                className="logo-image"
-                            />
-                            <span className="logo-text">TechLaptop</span>
+                            <span className="logo-text">Proshop</span>
                         </Link>
                     </div>
                     <SearchBar></SearchBar>

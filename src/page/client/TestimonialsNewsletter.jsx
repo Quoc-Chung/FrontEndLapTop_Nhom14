@@ -6,21 +6,24 @@ import avt from "../../assets/avt.jpg";
 const TestimonialsNewsletter = () => {
     const testimonials = [
         {
-            name: "Nguyễn Văn A",
-            role: "Game thủ chuyên nghiệp",
-            content: "Laptop gaming tôi mua từ TechLaptop có hiệu năng vượt trội, chơi game mượt mà không giật lag. Dịch vụ chăm sóc khách hàng tuyệt vời.",
+            id: 1,
+            name: "Võ Hoàng Hưng",
+            role: "Lập trình viên Full-stack",
+            content: "Laptop tôi mua từ Proshop có cấu hình mạnh, chạy mượt các IDE và Docker. Pin trâu, làm việc cả ngày không lo hết pin. Hỗ trợ kỹ thuật rất nhiệt tình và chuyên nghiệp.",
             rating: 5
         },
         {
-            name: "Trần Thị B",
-            role: "Nhà thiết kế đồ họa",
-            content: "Màn hình laptop có độ phủ màu chuẩn, rất phù hợp cho công việc thiết kế. Cấu hình mạnh mẽ xử lý tốt các phần mềm đồ họa nặng.",
+            id: 2,
+            name: "Từ Quốc Chung",
+            role: "Sinh viên Đại học",
+            content: "Laptop giá cả hợp lý, phù hợp với sinh viên. Màn hình sắc nét, học online và làm bài tập rất tiện. Giao hàng nhanh, đóng gói cẩn thận. Rất hài lòng với dịch vụ.",
             rating: 5
         },
         {
-            name: "Lê Văn C",
-            role: "Doanh nhân",
-            content: "Ultrabook mỏng nhẹ, thời lượng pin dài, rất tiện lợi khi di chuyển. Chế độ bảo hành và hậu mãi của TechLaptop rất tốt.",
+            id: 3,
+            name: "Võ Hồng Thịnh",
+            role: "Giám đốc Marketing",
+            content: "Thiết kế đẹp, sang trọng phù hợp với môi trường công sở. Hiệu năng ổn định, xử lý tốt các tác vụ đa nhiệm. Chính sách bảo hành minh bạch, đổi trả dễ dàng.",
             rating: 4
         }
     ];
@@ -32,8 +35,8 @@ const TestimonialsNewsletter = () => {
                 <div className="container-x">
                     <h2 className="section-title-test">Khách Hàng Nói Gì Về Chúng Tôi</h2>
                     <div className="testimonials-grid">
-                        {testimonials.map((testimonial, index) => (
-                            <Card key={index} className="testimonial-card">
+                        {testimonials.map((testimonial) => (
+                            <Card key={testimonial.id} className="testimonial-card">
                                 <div className="testimonial-content">
                                     <div className="rating-stars">
                                         {[...Array(5)].map((_, i) => (
