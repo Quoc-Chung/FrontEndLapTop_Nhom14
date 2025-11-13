@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CloseOutlined, SendOutlined } from '@ant-design/icons';
-import { Bot } from 'lucide-react';
+import { Bot, Image as ImageIcon } from 'lucide-react';
 import '../page/style/ChatBox.css';
 
 const AIChatBox = ({ showAIChat, toggleAIChat }) => {
@@ -14,7 +14,10 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
     ]);
     const [messageInput, setMessageInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [imagePreview, setImagePreview] = useState(null);
     const chatContentRef = useRef(null);
+    const fileInputRef = useRef(null);
 
     useEffect(() => {
         if (showAIChat) {
@@ -58,21 +61,58 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
         }
         
         // Default response
-        return 'Cảm ơn bạn đã liên hệ! Để được tư vấn chi tiết hơn, bạn có thể:\n1. Xem sản phẩm tại trang tìm kiếm\n2. Chat với quản trị viên (icon xanh bên trái)\n3. Liên hệ hotline: 1800-123-4567\n\nBạn có câu hỏi gì khác không?';
+        return 'Cảm ơn bạn đã liên hệ! Để được tư vấn chi tiết hơn, bạn có thể:\n1. Xem sản phẩm tại trang tìm kiếm\n2. Chat với quản trị viên (icon xanh bên trái)\n3. Liên hệ hotline: 0365419076\n\nBạn có câu hỏi gì khác không?';
+    };
+
+    const handleImageSelect = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Vui lòng chọn file ảnh!');
+                return;
+            }
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Kích thước ảnh không được vượt quá 5MB!');
+                return;
+            }
+            
+            setSelectedImage(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setImagePreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const removeImage = () => {
+        setSelectedImage(null);
+        setImagePreview(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = '';
+        }
     };
 
     const sendMessage = async () => {
-        if (!messageInput.trim()) return;
+        if (!messageInput.trim() && !selectedImage) return;
 
         const userMessage = {
             id: Date.now(),
             sender: 'user',
             content: messageInput.trim(),
+            image: imagePreview || null,
             timestamp: new Date()
         };
 
         setMessages(prev => [...prev, userMessage]);
         setMessageInput('');
+        setSelectedImage(null);
+        setImagePreview(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = '';
+        }
         setIsTyping(true);
 
         // Simulate AI thinking time
@@ -80,7 +120,9 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
             const aiResponse = {
                 id: Date.now() + 1,
                 sender: 'ai',
-                content: getAIResponse(userMessage.content),
+                content: userMessage.image 
+                    ? 'Cảm ơn bạn đã gửi ảnh! Tôi đã nhận được ảnh của bạn. Bạn có thể mô tả thêm về ảnh này không?'
+                    : getAIResponse(userMessage.content),
                 timestamp: new Date()
             };
             setMessages(prev => [...prev, aiResponse]);
@@ -96,13 +138,40 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
     };
 
     return (
-        <div className={`chat-box-container ai-chat-container ${showAIChat ? "show" : ""}`}>
+        <div 
+            className={`ai-chat-container ${showAIChat ? "show" : ""}`}
+            style={{
+                position: 'fixed',
+                bottom: '100px',
+                right: '30px',
+                left: 'auto',
+                width: '320px',
+                height: '450px',
+                maxWidth: '320px',
+                maxHeight: '450px',
+                minWidth: '320px',
+                minHeight: '300px',
+                display: showAIChat ? 'flex' : 'none',
+                flexDirection: 'column',
+                zIndex: 1000,
+                boxSizing: 'border-box'
+            }}
+        >
             {showAIChat && (
-                <div className="chat-box ai-chat-box">
+                <div 
+                    className="chat-box ai-chat-box"
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        maxWidth: '100%',
+                        maxHeight: '100%',
+                        boxSizing: 'border-box'
+                    }}
+                >
                     <div className="chat-header ai-chat-header">
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <Bot size={20} />
-                            <span>Chat với AI Assistant</span>
+                            <span>AI Nhóm 14 Proshop</span>
                         </div>
                         {showAIChat && (
                             <button onClick={toggleAIChat} className="close-button">
@@ -118,14 +187,6 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
                     <div
                         className="chat-content"
                         ref={chatContentRef}
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            padding: '15px',
-                            overflowY: 'auto',
-                            flexGrow: 1,
-                            background: '#fafafa'
-                        }}
                     >
                         {messages.map((msg) => (
                             <div
@@ -154,7 +215,24 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
                                             <strong style={{ fontSize: '12px', opacity: 0.8 }}>AI Assistant</strong>
                                         </div>
                                     )}
-                                    <div style={{ whiteSpace: 'pre-wrap' }}>{msg.content}</div>
+                                    {msg.image && (
+                                        <div style={{ marginBottom: '8px', borderRadius: '8px', overflow: 'hidden' }}>
+                                            <img 
+                                                src={msg.image} 
+                                                alt="Uploaded" 
+                                                style={{ 
+                                                    maxWidth: '100%', 
+                                                    maxHeight: '200px', 
+                                                    objectFit: 'cover',
+                                                    borderRadius: '8px',
+                                                    display: 'block'
+                                                }} 
+                                            />
+                                        </div>
+                                    )}
+                                    {msg.content && (
+                                        <div style={{ whiteSpace: 'pre-wrap' }}>{msg.content}</div>
+                                    )}
                                 </div>
                             </div>
                         ))}
@@ -178,15 +256,98 @@ const AIChatBox = ({ showAIChat, toggleAIChat }) => {
                         )}
                     </div>
 
+                    {imagePreview && (
+                        <div style={{ 
+                            padding: '10px 15px', 
+                            borderTop: '1px solid #e8e8e8',
+                            background: '#fafafa',
+                            position: 'relative'
+                        }}>
+                            <div style={{ 
+                                position: 'relative', 
+                                display: 'inline-block',
+                                borderRadius: '8px',
+                                overflow: 'hidden'
+                            }}>
+                                <img 
+                                    src={imagePreview} 
+                                    alt="Preview" 
+                                    style={{ 
+                                        maxWidth: '150px', 
+                                        maxHeight: '150px', 
+                                        display: 'block',
+                                        borderRadius: '8px'
+                                    }} 
+                                />
+                                <button
+                                    onClick={removeImage}
+                                    style={{
+                                        position: 'absolute',
+                                        top: '4px',
+                                        right: '4px',
+                                        background: 'rgba(0, 0, 0, 0.6)',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '50%',
+                                        width: '24px',
+                                        height: '24px',
+                                        cursor: 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontSize: '14px',
+                                        fontWeight: 'bold'
+                                    }}
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        </div>
+                    )}
                     <div className="chat-input">
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageSelect}
+                            style={{ display: 'none' }}
+                        />
+                        <button
+                            onClick={() => fileInputRef.current?.click()}
+                            style={{
+                                background: 'transparent',
+                                border: 'none',
+                                color: '#667eea',
+                                cursor: 'pointer',
+                                padding: '8px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                borderRadius: '8px',
+                                transition: 'all 0.3s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.background = 'rgba(102, 126, 234, 0.1)';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.background = 'transparent';
+                            }}
+                            title="Gửi ảnh"
+                        >
+                            <ImageIcon size={20} />
+                        </button>
                         <input
                             type="text"
                             value={messageInput}
                             onChange={(e) => setMessageInput(e.target.value)}
                             onKeyPress={handleKeyPress}
                             placeholder="Nhập câu hỏi và nhấn Enter..."
+                            style={{ flex: 1 }}
                         />
-                        <button onClick={sendMessage} disabled={!messageInput.trim() || isTyping}>
+                        <button 
+                            onClick={sendMessage} 
+                            disabled={(!messageInput.trim() && !selectedImage) || isTyping}
+                        >
                             <SendOutlined />
                         </button>
                     </div>

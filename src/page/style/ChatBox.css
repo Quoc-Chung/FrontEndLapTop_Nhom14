@@ -70,22 +70,61 @@
 }
 
 .chat-box-container {
-    position: fixed;
-    bottom: 100px;
-    left: 30px;
-    width: 380px;
-    height: 550px;
-    max-height: 80vh;
+    position: fixed !important;
+    bottom: 100px !important;
+    left: 30px !important;
+    width: 320px !important;
+    height: 450px !important;
+    max-width: 320px !important;
+    max-height: 450px !important;
+    min-width: 320px !important;
+    min-height: 300px !important;
     display: none;
     flex-direction: column;
     z-index: 1000;
     animation: slideUp 0.3s ease;
+    box-sizing: border-box;
 }
 
-/* AI Chat Box Container - bên phải */
+/* AI Chat Box Container - bên phải - Độ ưu tiên cao nhất */
 .ai-chat-container {
-    left: auto !important;
+    position: fixed !important;
+    bottom: 100px !important;
     right: 30px !important;
+    left: auto !important;
+    width: 320px !important;
+    height: 450px !important;
+    max-width: 320px !important;
+    max-height: 450px !important;
+    min-width: 320px !important;
+    min-height: 300px !important;
+    display: none !important;
+    flex-direction: column !important;
+    z-index: 1000 !important;
+    animation: slideUp 0.3s ease !important;
+    box-sizing: border-box !important;
+    /* Đảm bảo không bị override bởi CSS khác */
+    top: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.ai-chat-container.show {
+    display: flex !important;
+}
+
+/* Override HomeScreen.css nếu có */
+.ai-chat-container .chat-box,
+.ai-chat-container .ai-chat-box {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    top: auto !important;
 }
 
 @keyframes slideUp {
@@ -109,10 +148,23 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
-    height: 100%;
-    width: 100%;
+    height: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
     overflow: hidden;
     border: 1px solid #e8e8e8;
+    box-sizing: border-box;
+    position: relative !important;
+}
+
+/* Đảm bảo ai-chat-box không bị override */
+.ai-chat-box {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    position: relative !important;
 }
 
 .chat-header {
@@ -235,7 +287,13 @@
     padding: 15px;
     overflow-y: auto;
     flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    max-height: 100%;
     background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
 }
 
 .chat-content > div {
@@ -319,14 +377,24 @@
     }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Responsive - chỉ áp dụng khi màn hình rất nhỏ */
+@media (max-width: 480px) {
     .chat-box-container {
-        width: calc(100vw - 40px);
-        left: 20px;
-        right: 20px;
-        height: calc(100vh - 140px);
-        max-height: 600px;
+        width: calc(100vw - 20px) !important;
+        left: 10px !important;
+        right: auto !important;
+        height: 400px !important;
+        max-height: 400px !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+
+    .ai-chat-container {
+        width: calc(100vw - 20px) !important;
+        right: 10px !important;
+        left: auto !important;
+        height: 400px !important;
+        max-height: 400px !important;
+        max-width: calc(100vw - 20px) !important;
     }
     
     .floating-chat-icon {
@@ -342,5 +410,4 @@
         width: 56px;
         height: 56px;
     }
-
 }

@@ -1,8 +1,9 @@
-/* Footer Styles */
+/* Footer Styles - Modern */
 .site-footer {
-    border-top: 1px solid #e2e8f0;
-    background-color: #f8fafc;
-    color: #334155;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: #1e293b;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .footer-container {
@@ -55,9 +56,13 @@
 }
 
 .company-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .company-description {
@@ -72,17 +77,22 @@
 }
 
 .social-button {
-    border-radius: 9999px;
-    border-color: #cbd5e1;
+    border-radius: 12px;
+    border-color: #e2e8f0;
     color: #64748b;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    transition: all 0.3s ease;
+    background: var(--white);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
 }
 
 .social-button:hover {
-    border-color: #94a3b8;
-    color: #334155;
-    background-color: transparent;
+    border-color: #667eea;
+    color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.3);
 }
 
 .social-icon {

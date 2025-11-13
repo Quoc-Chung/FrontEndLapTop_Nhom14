@@ -195,13 +195,6 @@ const ChatBox = ({ showChatBox, toggleChatBox }) => {
                         className="chat-content"
                         ref={chatContentRef}
                         onScroll={handleScroll}
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            padding: '10px',
-                            overflowY: 'auto',
-                            height: '100%'
-                        }}
                     >
                         {hasMore && page < totalPages - 1 && (
                             <p className="load-more" style={{textAlign: 'center'}}>Đang tải tin nhắn cũ...</p>

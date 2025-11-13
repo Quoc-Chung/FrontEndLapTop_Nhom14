@@ -189,7 +189,7 @@ const Header = () => {
                     <div className="top-links">
                         <span className="contact-link">
                             <Phone className="phone-icon" />
-                            Hotline: 1800-123-4567
+                            Hotline: 0365419076
                         </span>
                         <Link to="/stores" className="top-link">Cửa hàng</Link>
                         <Link to="/policy" className="top-link">Chính sách</Link>

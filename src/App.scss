@@ -1,11 +1,11 @@
 @use "./scss/" as *;
 
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;900&display=swap");
 
 * {
     padding: 0;
     margin: 0;
-    font-weight: 100;
+    font-weight: 400;
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
 }
@@ -63,10 +63,12 @@ label.ant-form-item-required,
 
 body {
     font-family: $font-family !important;
-    font-weight: 700;
-    line-height: 1.5;
-
+    font-weight: 400;
+    line-height: 1.6;
     color: $txt-color;
+    background-color: $body-bg;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 
     @include mobile {
         margin-bottom: 3rem;

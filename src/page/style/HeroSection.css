@@ -7,16 +7,23 @@
 /* Category Filter Styles */
 .modern-category-filter {
     background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     overflow: hidden;
     height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.modern-category-filter:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .filter-header {
-    background: linear-gradient(135deg, #1890ff, #096dd9);
-    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 18px 24px;
     color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .filter-title {
@@ -93,9 +100,10 @@
 
 /* Hero Carousel */
 .modern-hero-carousel {
-    border-radius: 10px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .hero-slide {
@@ -136,10 +144,19 @@
 }
 
 .primary-button {
-    background: #1890ff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border: none;
-    font-weight: 500;
-    padding: 0 30px;
+    font-weight: 600;
+    padding: 0 32px;
+    height: 48px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.4);
 }
 
 .secondary-button {
