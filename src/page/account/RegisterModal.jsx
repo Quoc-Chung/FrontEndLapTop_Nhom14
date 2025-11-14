@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { register } from '../../Redux/actions/UserThunk';
-import { User, Mail, Lock, Loader2, X } from 'lucide-react';
+import { User, Mail, Lock, Loader2, X, UserCircle } from 'lucide-react';
+import './Login.css';
 
 const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) => {
     const dispatch = useDispatch();
@@ -110,16 +111,29 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
         <div className={`login-modal ${isOpen ? 'open' : ''}`}>
             <div className="login-modal__overlay" onClick={onClose} />
 
-            <div className="login-modal__content">
+            <div className="login-modal__content register-content">
+                {/* Decorative elements */}
+                <div className="modal-decoration">
+                    <div className="decoration-circle circle-1"></div>
+                    <div className="decoration-circle circle-2"></div>
+                    <div className="decoration-circle circle-3"></div>
+                </div>
+
                 <div className="login-modal__header">
+                    <div className="header-icon-wrapper">
+                        <UserCircle className="sparkle-icon" size={24} />
+                    </div>
                     <h2 className="login-modal__title">
-                        <User size={20} className="icon" />
-                        Đăng ký tài khoản
+                        Tạo tài khoản mới
                     </h2>
+                    <p className="login-modal__subtitle">
+                        Tham gia cùng chúng tôi ngay hôm nay
+                    </p>
                     <button
                         className="login-modal__close"
                         onClick={onClose}
                         disabled={isLoading}
+                        aria-label="Đóng"
                     >
                         <X size={20} />
                     </button>
@@ -127,14 +141,19 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
 
                 {error && (
                     <div className="login-modal__error">
-                        {error}
+                        <div className="error-icon">⚠️</div>
+                        <span>{error}</span>
                     </div>
                 )}
 
                 <form className="login-form" onSubmit={handleSubmit}>
                     <div className={`form-group ${inputErrors.fullName ? 'error' : ''}`}>
-                        <label htmlFor="register-fullName">Họ và tên</label>
+                        <label htmlFor="register-fullName">
+                            <User size={16} />
+                            Họ và tên
+                        </label>
                         <div className="input-wrapper">
+                            <User size={18} className="input-icon-left" />
                             <input
                                 type="text"
                                 id="register-fullName"
@@ -144,7 +163,6 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
                                 disabled={isLoading}
                                 autoComplete="name"
                             />
-                            <User size={16} className="input-icon"/>
                         </div>
                         {inputErrors.fullName && (
                             <span className="error-message">Vui lòng nhập họ và tên</span>
@@ -152,8 +170,12 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
                     </div>
 
                     <div className={`form-group ${inputErrors.username ? 'error' : ''}`}>
-                        <label htmlFor="register-username">Tên đăng nhập</label>
+                        <label htmlFor="register-username">
+                            <User size={16} />
+                            Tên đăng nhập
+                        </label>
                         <div className="input-wrapper">
+                            <User size={18} className="input-icon-left" />
                             <input
                                 type="text"
                                 id="register-username"
@@ -170,18 +192,21 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
                     </div>
 
                     <div className={`form-group ${inputErrors.email ? 'error' : ''}`}>
-                        <label htmlFor="register-email">Email</label>
+                        <label htmlFor="register-email">
+                            <Mail size={16} />
+                            Email
+                        </label>
                         <div className="input-wrapper">
+                            <Mail size={18} className="input-icon-left" />
                             <input
                                 type="email"
                                 id="register-email"
-                                placeholder="Nhập email"
+                                placeholder="Nhập địa chỉ email"
                                 value={formData.email}
                                 onChange={handleChange}
                                 disabled={isLoading}
                                 autoComplete="email"
                             />
-                            <Mail size={16} className="input-icon"/>
                         </div>
                         {inputErrors.email && (
                             <span className="error-message">
@@ -191,8 +216,12 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
                     </div>
 
                     <div className={`form-group ${inputErrors.password ? 'error' : ''}`}>
-                        <label htmlFor="register-password">Mật khẩu</label>
+                        <label htmlFor="register-password">
+                            <Lock size={16} />
+                            Mật khẩu
+                        </label>
                         <div className="input-wrapper">
+                            <Lock size={18} className="input-icon-left" />
                             <input
                                 type="password"
                                 id="register-password"
@@ -202,7 +231,6 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
                                 disabled={isLoading}
                                 autoComplete="new-password"
                             />
-                            <Lock size={16} className="input-icon"/>
                         </div>
                         {inputErrors.password && (
                             <span className="error-message">Vui lòng nhập mật khẩu</span>
@@ -211,42 +239,38 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin, onRegisterSuccess }) 
 
                     <button
                         type="submit"
-                        className="submit-button"
+                        className={`submit-button ${isLoading ? 'loading' : ''}`}
                         disabled={isLoading}
                     >
                         {isLoading ? (
                             <>
-                                <Loader2 size={18} className="animate-spin"/>
-                                Đang xử lý...
+                                <Loader2 size={18} className="animate-spin" />
+                                <span>Đang xử lý...</span>
                             </>
-                        ) : 'Đăng ký'}
+                        ) : (
+                            <>
+                                <span>Đăng ký</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                            </>
+                        )}
                     </button>
 
-                    <div style={{fontSize: '14px', color: '#333', marginTop: '1rem', marginLeft: '10rem' }}>
-                        Đã có tài khoản?{' '}
+                    <div className="register-prompt">
+                        <span>Đã có tài khoản?</span>
                         <button
                             type="button"
+                            className="register-link"
                             onClick={(e) => {
                                 e.preventDefault();
                                 onSwitchToLogin();
                             }}
                             disabled={isLoading}
-                            style={{
-                                background: 'none',
-                                border: 'none',
-                                padding: 0,
-                                marginLeft: '5px',
-                                color: isLoading ? '#aaa' : '#007bff',
-                                fontWeight: 600,
-                                cursor: isLoading ? 'not-allowed' : 'pointer',
-                                textDecoration: 'underline',
-                                fontFamily: 'inherit',
-                            }}
                         >
                             Đăng nhập
                         </button>
                     </div>
-
                 </form>
             </div>
         </div>
